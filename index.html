@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "pacifico", sans-serif;
+      background-image: url("img/img-preferente.png");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed; /* efecto elegante tipo parallax */
+    }
+
+    :root {
+      --accent: #2E9EAD;
+      --ff-sans: "Inter", "Lato", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 72vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.25rem;
+      color: #ffffff;
+      overflow: hidden;
+      font-family: var(--ff-sans);
+    }
+
+    /* Degradado sutil para asegurar contraste */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+      max-width: 1100px;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.75rem 0;
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.9);
+    }
+
+    .hero .highlight {
+      color: var(--accent);
+      padding: 0.15rem 0.45rem;
+      border-radius: 8px;
+    }
+
+    .hero .vortex {
+      color: #fff;
+      position: relative;
+      padding-left: 0.35rem;
+    }
+
+    .hero .lead {
+      margin: 0 auto;
+      max-width: 70ch;
+      color: #f1f1f1;
+      font-size: clamp(1rem, 1.6vw, 1.125rem);
+      line-height: 1.6;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.85);
+    }
+
+    /* Botón contacto */
+    .btn-contacto {
+      display: inline-block;
+      margin: 20px auto;
+      padding: 15px 30px;
+      background: #c14c30;
+      color: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .btn-contacto:hover {
+      background: #a63b25;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: #ffecc8;
+      padding: 30px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 500px;
+      position: relative;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-content h2 {
+      margin-top: 0;
+      font-size: 1.8rem;
+    }
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Formulario */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    button {
+      padding: 12px;
+      background: #c14c30;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #fff;
+      color: #c14c30;
+    }
+
+    /* Footer */
+    footer {
+      background: transparent;
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+      position: relative;
+      margin-bottom: 60px;
+      font-size: 30px;
+    }
+    .social {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      font-size: 28px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #2e9ead, #1b6d75);
+      color: #fff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
+    .social a:hover {
+      transform: scale(1.15) rotate(5deg);
+      background: linear-gradient(145deg, #ffffff, #2e9ead);
+      color: #000;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .footer-icon {
+      width: 150px;
+      height: 150px;
+      margin: 15px auto;
+      background-image: url(img/isotipo-vortex-sin\ fondo.png);
+      border-radius: 12px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Botón WhatsApp flotante */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      z-index: 2000;
+    }
+    .whatsapp-btn img {
+      width: 35px;
+      height: 35px;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero" aria-label="Hero: Bienvenido a VERI*FACTU con Vortex">
+    <div class="hero-content">
+      <h1>Bienvenido a <span class="highlight">VERI*FACTU</span> con <span class="vortex">Vortex</span></h1>
+    </div>
+  </section>
+
+  <div style="text-align:center;">
+    <a class="btn-contacto" id="openModal">Contáctanos</a>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="contactModal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+      <h2>Formulario de Contacto</h2>
+      <form>
+        <input type="text" placeholder="Nombre" required>
+        <input type="email" placeholder="Correo electrónico" required>
+        <textarea rows="4" placeholder="Mensaje" required></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="social">
+      <a href="https://facebook.com" target="_blank" aria-label="Facebook">📘</a>
+      <a href="https://twitter.com" target="_blank" aria-label="Twitter">🐦</a>
+      <a href="https://instagram.com" target="_blank" aria-label="Instagram">📸</a>
+      <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn">💼</a>
+      <a href="https://youtube.com" target="_blank" aria-label="YouTube">▶️</a>
+    </div>
+
+    <div class="footer-icon"></div>
+    <p>&copy; 2025 Tu Empresa. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Botón WhatsApp -->
+  <a href="https://wa.me/1234567890" target="_blank" class="whatsapp-btn">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  </a>
+
+  <script>
+    const openModal = document.getElementById('openModal');
+    const closeModal = document.getElementById('closeModal');
+    const modal = document.getElementById('contactModal');
+
+    openModal.addEventListener('click', () => {
+      modal.style.display = 'flex';
+    });
+    closeModal.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>
